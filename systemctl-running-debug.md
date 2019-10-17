@@ -1,4 +1,4 @@
-例如kubelet
+## 例如kubelet
 ```
 $ systemctl cat kubelet
 # /usr/lib/systemd/system/kubelet.service
@@ -62,8 +62,43 @@ ansible all -m shell -a 'echo 0 > /proc/sys/net/ipv6/conf/all/disable_ipv6'
 sed -ri sed -rn '/f\.[a|d].+ipv6/s#1#0#' /etc/sysctl.d/k8s-sysctl.conf
 ansible all -m copy -a 'src=/etc/sysctl.d/k8s-sysctl.conf dest=/etc/sysctl.d/k8s-sysctl.conf'
 ```
+## flanneld
+查看参数
+```
+$ systemctl cat flanneld
+# /usr/lib/systemd/system/flanneld.service
+[Unit]
+Description=Network fabric for containers
+Documentation=https://github.com/coreos/flannel
+After=network.target
+After=network-online.target
+Wants=network-online.target
 
-二进制flannel开启前台运行debug得手动export加环境变量或者下面行内环境变量
+[Service]
+Type=notify
+Restart=always
+RestartSec=5
+# This is needed because of this: https://github.com/coreos/flannel/issues/792
+# Kubernetes knows the nodes by their FQDN so we have to use the FQDN
+#Environment=NODE_NAME=my-node.foo.bar.com
+# Note that we don't specify any etcd option. This is because we want to talk
+# to the apiserver instead. The apiserver then talks to etcd on flannel's
+# behalf.
+Environment=NODE_NAME=k8s-m1
+ExecStart=/usr/local/bin/flanneld \
+  --kube-subnet-mgr=true \
+  --kubeconfig-file=/etc/kubernetes/flanneld.kubeconfig \
+  --ip-masq=true \
+  --iface=service \
+  --public-ip 100.64.2.62 \
+  --healthz-ip 100.64.2.62 \
+  --healthz-port 8471 \
+  --v=2
+
+[Install]
+WantedBy=multi-user.target
+```
+二进制flannel开启前台运行debug同样，不过这里有个`Environment`，复制`ExecStart`之前手动export下对应的key=value加环境变量或者下面行内环境变量去debug
 
 ```
 NODE_NAME=k8s-m1 /usr/local/bin/flanneld ......
