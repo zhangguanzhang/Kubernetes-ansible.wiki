@@ -84,5 +84,7 @@ ExecStart=/usr/local/bin/flanneld \
 二进制flannel开启前台运行debug同样，不过这里有个`Environment`，复制`ExecStart`之前手动export下对应的key=value加环境变量或者下面行内环境变量去debug
 
 ```
-NODE_NAME=k8s-m1 /usr/local/bin/flanneld ......
+NODE_NAME=k8s-m1 /usr/local/bin/flanneld \
+  --kube-subnet-mgr=true \
+  ......
 ```
