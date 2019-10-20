@@ -12,5 +12,7 @@ changeLog
  * 2019/10/16 - k8s=v1.13.12,etcd=v3.3.17,metrics-server=v0.3.6,拆散deploy.yml更快部署，增加wiki界面
 -----------------------------------------------------------------------------
  * 2019/10/20 - 由于roles和一些tasks都是通用的，项目拆分成git submodules，1.13，1.14，1.15，1.16分支里引用sub modules
+
               - v1.14: k8s=v1.14.8,etcd=v3.3.17,docker=18.09,metrics-server=v0.3.6
+
               - v1.15: k8s=v1.15.2,etcd=v3.3.17,docker=18.09,metrics-server=v0.3.6
