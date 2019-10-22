@@ -1,5 +1,5 @@
 ## 谨慎用法
-在`Kubernetes-ansible`里
+在`Kubernetes-ansible`目录里
 ### 01-setup.yml
 
 运行`ansible-playbook 01-setup.yml`
