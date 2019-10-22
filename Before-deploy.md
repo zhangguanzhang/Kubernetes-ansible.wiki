@@ -11,7 +11,8 @@
 
 ## 准备工作
 ### 下载剧本
-在单独一台机器或者k8s-m1上使用`git`下载剧本，-b后面的分支对应github页面的分支，每次更新基本就是换下二进制文件，配置文件只会优化并且同版本内是兼容的
+在单独一台机器或者k8s-m1上使用`git`下载剧本，-b后面的分支对应github页面的分支，下载v1.14就改成`-b v1.14`
+每次更新基本就是换下二进制文件，配置文件只会优化并且同版本内是兼容的
 ```
 yum install -y git && \
 git clone --recurse-submodules https://github.com/zhangguanzhang/Kubernetes-ansible.git -b v1.13
