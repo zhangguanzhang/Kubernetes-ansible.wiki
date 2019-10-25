@@ -15,7 +15,12 @@
 每次更新基本就是换下二进制文件，配置文件只会优化并且同版本内是兼容的
 ```
 yum install -y git && \
-git clone --recurse-submodules https://github.com/zhangguanzhang/Kubernetes-ansible.git -b v1.13
+git clone --recurse-submodules https://github.com/zhangguanzhang/Kubernetes-ansible.git \
+  -b v1.13
+
+```
+进入剧本目录
+```
 cd Kubernetes-ansible
 ```
 ### 为剧本运行改配置
