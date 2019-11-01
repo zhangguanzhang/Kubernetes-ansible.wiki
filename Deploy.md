@@ -88,7 +88,7 @@ kubelet初次会在flannel或者calico没起来前报错`Container runtime netwo
 
 ## 添加node
  1. 在当前的ansible目录改hosts,添加[newNode]分组写上成员和信息,role是复用的,所以不要在此时修改一些标志位参数,例如flanneld.type和bin
- 2. 执行`ansible-playbook setup.yml -e 'run=newNode'`,此时也可以带上`-e kernel=false`不升级内核,然后等待重启完可以ping通后执行`ansible-playbook addNode.yml`
+ 2. 执行`ansible-playbook setup.yml -e 'run=newNode'`, 然后等待重启完可以ping通后执行`ansible-playbook addNode.yml`
  3. 然后查看是否添加上
 ```
 $ kubectl get node -o wide
