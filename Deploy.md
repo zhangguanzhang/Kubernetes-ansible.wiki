@@ -22,7 +22,8 @@
 
 运行`ansible-playbook 05-etcd.yml` 
 
-部署etcd,etcd可以非master上跑,按照格式设置好ansible的hosts文件即可. 另外要注意3.3开始配置文件里的`auto-compaction-retention`值类型从int更改为string了。
+部署etcd,etcd可以非master上跑,按照格式设置好ansible的hosts文件即可. 另外要注意3.3开始配置文件里的`auto-compaction-retention`值类型从int更改为string了。 
+
 生成alias别名脚本存放在目录`/etc/profile.d/etcd.sh`,命令为`etcd_v2`和`etcd_v3`方便操作etcd,etcd成员机器上的脚本目录有etcd_cron.sh备份脚本生成。可以复制相关证书在etcd以外的机器上去备份,用法-c保留几个备份，-d指定备份目录
 查看集群状态
 ```
@@ -44,7 +45,7 @@ keepalived+haproxy, haproxy七层去check apiserver, 四层代理+VIP来高可�
 ### 07-master.yml
 运行`ansible-playbook 07-master.yml` 
 
-master管理组件,检测apiserver端口那个`curl -sk https://master[0]:6443/healthz`的uri模块写法不知道是不是没调对经常报错,测试apiserver端口这步会出现带有`...ignoring`报错请忽略,执行完运行下`kubectl get cs`有输出就不用管。另外v1.14.x与v1.15.x有个已知bug不影响使用,见 https://zhangguanzhang.github.io/2019/10/21/k8s-v1.14-v1.15-fix-issue/
+master管理组件,检测apiserver端口那个`curl -sk https://master[0]:6443/healthz`的uri模块写法不知道是不是没调对经常报错,测试apiserver端口这步会出现带有`...ignoring`报错请忽略,执行完运行下`kubectl get cs`有输出就不用管。另外v1.14.x与v1.15.x有个已知bug不影响使用,见 https://zhangguanzhang.github.io/2019/10/21/k8s-v1.14-v1.15-fix-issue/ ,v1.16目前到16.2在get cs显示`unkown`是官方bug, 不影响使用
 ```
 $ kubectl get cs
 NAME                 STATUS    MESSAGE              ERROR
