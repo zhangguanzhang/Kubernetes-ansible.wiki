@@ -42,6 +42,7 @@ cd Kubernetes-ansible
 - `nodeStatusUpdate`见 https://github.com/zhangguanzhang/Kubernetes-ansible/wiki/nodeStatusUpdate
 - `KUBE_VERSION`和`ETCD_version` 是给ds的yaml用，二进制需要改版本的话改下载脚本而不是这里，以及这俩变量用来判断渲染一些yaml文件
 - `flanneld.type`如果不是云上而是在自己的机房或者虚拟化虚机跑, 可以把`vxlan`模式改成`host-gw`模式
+- 如果未来会部署多套集群，pod和svc的cidr最好要提前分配下不要整成默认的10.96和10.244，可能未来会把两个集群的pod整成互通，关于cidr不要乱写，例如`10.95.0.0/12`实际上是在`10.80.0.0/12`的范围里，不会确定可以在线找个cidr计算下
 - 想从VIP:nodePort去访问集群暴露的服务的话, 在下面一堆那把`proxy.mode`要从ipvs改成iptables模式
 #### 安装ansible
 ```
