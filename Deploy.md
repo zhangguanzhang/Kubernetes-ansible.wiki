@@ -45,7 +45,7 @@ keepalived+haproxy, haproxy七层去check apiserver, 四层代理+VIP来高可�
 ### 07-master.yml
 运行`ansible-playbook 07-master.yml` 
 
-master管理组件,检测apiserver端口那个`curl -sk https://master[0]:6443/healthz`的uri模块写法不知道是不是没调对经常报错,测试apiserver端口这步会出现带有`...ignoring`报错请忽略,执行完运行下`kubectl get cs`有输出就不用管。另外v1.14.x与v1.15.x有个已知bug不影响使用,见 https://zhangguanzhang.github.io/2019/10/21/k8s-v1.14-v1.15-fix-issue/ ,v1.16目前到在get cs显示`unkown`是官方bug, 不影响使用
+master管理组件,检测apiserver端口那个`curl -sk https://master[0]:6443/healthz`的uri模块写法不知道是不是没调对经常报错,测试apiserver端口这步会出现带有`...ignoring`报错请忽略,执行完运行下`kubectl get cs`有输出就不用管。另外v1.14.x与v1.15.x有个已知bug不影响使用,见 https://zhangguanzhang.github.io/2019/10/21/k8s-v1.14-v1.15-fix-issue/ ,v1.16目前到在get cs显示`unkown`是官方废弃的, 不影响使用
 ```
 $ kubectl get cs
 NAME                 STATUS    MESSAGE              ERROR
