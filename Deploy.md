@@ -10,6 +10,12 @@
 运行`ansible-playbook 02-docker.yml` 
 
 根据`group_vars/all.yml`里`docker.version`从aliyun使用yum模块安装docker-ce，如果出现错误可以再来一次，单独为某个节点安装可以运行`ansible-playbook 02-docker.yml -e 'run=172.16.1.10'`，这个也可以为非k8s以外的机器安装docker。如果机器的docker服务在运行会不安装docker，仅仅配置配置+重启，想强制升级带上'-e force=true'
+1.14,1.15,1.16.3-的版本使用docker systemd驱动会因为runc报错耗cpu和内存,该bug(https://github.com/kubernetes/kubernetes/issues/76531#issuecomment-543632711)在19.03.3+修复,如果是低版本的docker，可以升级docker后再升级下`containerd.io`版本
+```
+$ rpm -qa | grep containerd.io
+containerd.io-1.2.10-3.2.el7.x86_64
+```
+
 ### 03-get-binaries.sh
 这步不是剧本,手动运行`bash 03-get-binaries.sh all`: 通过docker下载k8s和etcd的二进制文件还有cni插件,觉得不信任可以自己其他方式下载,cni压缩包放剧本目录，二进制文件放/usr/local/bin/.如果是运行剧本机器不是第一个master节点，可以利用上面02的`-e 'run=localhost'`安装完docker然后这步利用docker下载相关文件或者请自行下载相关文件到`/usr/local/bin`
 ### 04-tls.yml
