@@ -71,7 +71,8 @@ etcd-0               Healthy   {"health": "true"}
 
 运行`ansible-playbook 09-node.yml` 
 
-kubelet,执行完后看看`kubectl get node`有没有，没有就debug,如何debug见 https://github.com/zhangguanzhang/Kubernetes-ansible/wiki/systemctl-running-debug
+kubelet,执行完后看看`kubectl get node`有没有(notReady为正常)，没有就debug,如何debug见 https://github.com/zhangguanzhang/Kubernetes-ansible/wiki/systemctl-running-debug
+
 ### 10-addon.yml
 
 运行`ansible-playbook 10-addon.yml`
