@@ -17,3 +17,5 @@ changeLog
 - v1.16: k8s=v1.16.2,etcd=v3.3.17,docker=18.09,metrics-server=v0.3.6
 
  * 2019/11/16 - 变更到v1.16.3/v1.15.6/v1.14.9, 增加docker的Environments(可配置代理)以及`ExecPost`规避FORWARD的DROP
+ * 2019/12/15 - 现在基本完成了大体的步骤了，细节性的修复见git commit的message信息
+
