@@ -24,9 +24,10 @@ cd Kubernetes-ansible
 ```
 ### 为剧本运行改配置
 #### 修改`inventory/hosts`
-`inventory`目录存放了简单的example可以参考下，这里介绍下一些其他场景。
-如果master的机器网卡名不一样可以下面这样写`INTERFACE_NAME`
-`[etcd]`不写的话默认在master的每个成员上部署，etcd的名字请写`clusterName`
+- `inventory`目录存放了简单的example可以参考下，这里介绍下一些其他场景。
+- 如果master的机器网卡名不一样可以下面这样写`INTERFACE_NAME`
+- `[etcd]`不写的话默认在master的每个成员上部署，etcd的名字请写`clusterName`
+- 如果机器系统准备好的时候就设置了hostname则删掉`hostname=xxx`的部分
 ```
 [master]
 172.16.1.3 hostname=k8s-m1 nodename=172.16.1.3 clusterName=etcd-001 INTERFACE_NAME=ens33
