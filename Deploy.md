@@ -18,7 +18,11 @@ containerd.io-1.2.10-3.2.el7.x86_64
 ```
 
 ### 03-get-binaries.sh
-这步不是剧本,手动运行`bash 03-get-binaries.sh all`: 通过docker下载k8s和etcd的二进制文件还有cni插件,觉得不信任可以自己其他方式下载,cni压缩包放剧本目录，二进制文件放/usr/local/bin/.如果是运行剧本机器不是第一个master节点，可以利用上面02的`-e 'run=localhost'`安装完docker然后这步利用docker下载相关文件或者请自行下载相关文件到`/usr/local/bin`
+- 这步不是剧本,手动运行`bash 03-get-binaries.sh all`: 通过docker下载k8s和etcd的二进制文件还有cni插件,觉得不信任可以自己其他方式下载。
+- cni压缩包放剧本目录，二进制文件放/usr/local/bin/
+- 如果是运行剧本机器不是第一个master节点，可以利用上面02的`-e 'run=localhost'`安装完docker后运行此步下载
+- 想下载同大版本内的小版本号则更改脚本里的版本号
+
 ### 04-tls.yml
 
 运行`ansible-playbook 04-tls.yml` 
