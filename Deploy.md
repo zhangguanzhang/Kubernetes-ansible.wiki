@@ -4,7 +4,9 @@
 
 运行`ansible-playbook 01-setup.yml`
 
-该步骤会设置基础设置+安装时间同步并重启生效，有些系统自带`dnsmasq`，这里出现`Could not find rhe request service dnsmasq`忽略。喜欢测试最新内核的人可以带上` -e 'kernel=true'`会升级到最新的内核。执行完后再连上去在剧本目录运行`ansible all -m ping`看看连通性
+该步骤会设置基础设置+安装时间同步并重启生效，有些系统自带`dnsmasq`，这里出现`Could not find rhe request service dnsmasq`忽略。喜欢测试最新内核的人可以带上` -e 'kernel=true'`会升级到最新的内核。
+执行完后再连上去在剧本目录运行`ansible all -m shell -a date`看看连通性和时间是否一致，时间不一致则检查chrony服务
+
 ### 02-docker.yml
 
 运行`ansible-playbook 02-docker.yml` 
