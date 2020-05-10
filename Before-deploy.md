@@ -49,7 +49,7 @@ cd Kubernetes-ansible
 - 某些用户例如三台机器都是master+node，没有纯node，想在ipvs模式下从VIP:nodePort去访问集群暴露的服务的话, 记得`VIP_NETMASK`改成32，原因见 https://github.com/kubernetes/kubernetes/issues/75443 ，不改掩码的话也可以配置`roles/CoreAddons/templates/kube-proxy.conf.j2`指定bind范围
 ```
 nodePortAddresses:
-  - 172.19.0.0/24
+  - 172.16.1.0/24 #根据实际cidr写
 ```
 
 
