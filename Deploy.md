@@ -6,6 +6,8 @@
 
   该步骤会设置基础设置+安装时间同步并重启生效，有些系统自带`dnsmasq`，这里出现`Could not find rhe request service dnsmasq`忽略。喜欢测试最新内核的人可以带上` -e 'kernel=true'`会升级到最新的内核。
 
+  如果出现某台机器yum出错可以单独`ansible-playbook 01-setup.yml -e run=xxx.xxx.xxx.xxx`
+
   执行完后再连上去在剧本目录运行`ansible all -m shell -a date`看看连通性和时间是否一致，时间不一致则检查chrony服务
 
 ### 02-docker.yml
@@ -42,7 +44,7 @@ containerd.io-1.2.10-3.2.el7.x86_64
 查看集群状态
 ```
  . /etc/profile.d/etcd.sh
-etcd_v3 endpoint status --write-out=table #下面输出
+etcd-ha #下面输出
 +--------------------------+------------------+---------+---------+-----------+-----------+------------+
 |         ENDPOINT         |        ID        | VERSION | DB SIZE | IS LEADER | RAFT TERM | RAFT INDEX |
 +--------------------------+------------------+---------+---------+-----------+-----------+------------+
@@ -56,10 +58,14 @@ etcd_v3 endpoint status --write-out=table #下面输出
 运行`ansible-playbook 06-HA.yml` 
 
 keepalived+haproxy, haproxy七层去check apiserver, 四层代理+VIP来高可用 https://zhangguanzhang.github.io/2019/03/11/k8s-ha/
+
 ### 07-master.yml
 运行`ansible-playbook 07-master.yml` 
 
-master管理组件,检测apiserver端口那个`curl -sk https://master[0]:6443/healthz`的uri模块写法不知道是不是没调对经常报错,测试apiserver端口这步会出现带有`...ignoring`报错请忽略,执行完运行下`kubectl get cs`有输出就不用管。另外v1.14.x与v1.15.x有个已知bug不影响使用,见 https://zhangguanzhang.github.io/2019/10/21/k8s-v1.14-v1.15-fix-issue/ ,v1.16目前到在get cs显示`unkown`是官方废弃的, 不影响使用,废弃后在大家呼吁下又在1.17版本回来了。非1.16版本cs是有status的
+- master管理组件,这步会出现带有`...ignoring`报错请忽略,执行完运行下`kubectl get cs`有输出就不用管。
+- 另外v1.14.x与v1.15.x有个已知bug不影响使用,见 https://zhangguanzhang.github.io/2019/10/21/k8s-v1.14-v1.15-fix-issue/ 
+- v1.16目前到在get cs显示`unkown`是官方废弃的, 不影响使用,废弃后在大家呼吁下又在1.17版本回来了。非1.16版本cs是有status的
+
 ```
 $ kubectl get cs
 NAME                 STATUS    MESSAGE              ERROR
@@ -85,8 +91,10 @@ kubelet,执行完后看看`kubectl get node`有没有(notReady为正常)，没�
 运行`ansible-playbook 10-addon.yml`
 
 此步部署kube-proxy,flannel,coredns,metrics-server。如果flannel二进制跑请运行前下载二进制文件`bash 03-get-binaries.sh flanneld`,daemonset的话提前拉取镜像使用命令拉取`ansible Allnode -m shell -a 'curl -s https://zhangguanzhang.github.io/bash/pull.sh | bash -s -- quay.io/coreos/flannel:v0.11.0-amd64'`, flanneld错误的话请把debug的错误信息提交到issue里
+
 ## 勇者部署
 * 运行完01和02以及`03-get-binaries.sh`后执行`ansible-playbook deploy.yml`
+
 ## 给机器打role
 不想master跑一般pod可以按照输出的命令打污点
 ```
