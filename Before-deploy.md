@@ -9,7 +9,9 @@
 | 172.16.1.6 |k8s-n1|  2   |   4G    |
 | 172.16.1.7 |k8s-n1|  2   |   4G    |
 
-机器都配置号静态ip，而不是用dhcp，检查下`/etc/resolv.conf`，如果是网关的还有search localhost啥的就改成内网dns或者公网dns并去掉search
+- 机器都配置号静态ip，而不是用dhcp
+- dns改成内网的dns或者不是纯内网环境则使用公网的，确保`/etc/resolv.conf`里没有`nameserver 127.0.0.x`和`search`的行
+- 如果纯内网则准备一个ntp server，因为集群是tls的时间误差会认证失败
 
 ## 准备工作
 ### 下载剧本
