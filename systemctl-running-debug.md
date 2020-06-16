@@ -31,7 +31,7 @@ RestartSec=10s
 WantedBy=multi-user.target
 ```
 
-把`ExecStart`的部分复制在终端运行，去掉--logtostderr和--log-dir相关的不前台打印日志的选项,--v是日志等级，1-8
+把`ExecStart`的部分复制在终端运行，去掉`--logtostderr`和`--log-dir`相关的不前台打印日志的选项,`--v`是日志等级，1-8，官方自带的rpm包啥的kubelet的systemd有环境变量参数，自行命令行`export`或者使用行内行内环境变量启动
 
 ```
 $ /usr/local/bin/kubelet \
