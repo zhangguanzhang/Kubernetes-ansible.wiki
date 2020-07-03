@@ -90,7 +90,7 @@ kubelet,执行完后看看`kubectl get node`有没有(notReady为正常)，没�
 
 运行`ansible-playbook 10-addon.yml`
 
-此步部署kube-proxy,flannel,coredns,metrics-server。如果flannel二进制跑请运行前下载二进制文件`bash 03-get-binaries.sh flanneld`,daemonset的话提前拉取镜像使用命令拉取`ansible Allnode -m shell -a 'curl -s https://zhangguanzhang.github.io/bash/pull.sh | bash -s -- quay.io/coreos/flannel:v0.11.0-amd64'`, flanneld错误的话请把debug的错误信息提交到issue里
+此步部署kube-proxy,flannel,coredns,metrics-server。如果flannel二进制跑请确保运行前已经下载了flannel的二进制文件，03步骤那已经下载过了，如果单独下载使用`bash 03-get-binaries.sh flanneld`,如果flannel使用daemonset的话提前拉取镜像使用命令拉取`ansible Allnode -m shell -a 'curl -s https://zhangguanzhang.github.io/bash/pull.sh | bash -s -- quay.io/coreos/flannel:v0.11.0-amd64'`, flanneld错误的话请把debug的错误信息提交到issue里
 
 ## 勇者部署
 * 运行完01和02以及`03-get-binaries.sh`后执行`ansible-playbook deploy.yml`
