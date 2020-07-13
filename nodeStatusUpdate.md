@@ -8,6 +8,9 @@
 `--pod-eviction-timeout`为`kube-controller`认为node无响应后多久驱逐该node上的pod
 - Fast update and Fast Reaction
   
+这个不一定生效，详情见 https://www.cnblogs.com/gaorong/p/12312590.html
+
+
 | 参数 | 值 | 默认值 |
 | --- | ---: | ---: |
 | --node-status-update-frequency | 4s | 10s |
