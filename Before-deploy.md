@@ -69,3 +69,5 @@ yum localinstall ansible-2.8.5-1.el7.ans.noarch.rpm -y
 ```
 ansible all -m ping
 ```
+
+[下一步--部署](https://github.com/zhangguanzhang/Kubernetes-ansible/wiki/Deploy)
