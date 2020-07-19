@@ -92,6 +92,13 @@ kubelet,执行完后看看`kubectl get node`有没有(notReady为正常)，没�
 
 此步部署kube-proxy,flannel,coredns,metrics-server。如果flannel二进制跑请确保运行前已经下载了flannel的二进制文件，03步骤那已经下载过了，如果单独下载使用`bash 03-get-binaries.sh flanneld`,如果flannel使用daemonset的话提前拉取镜像使用命令拉取`ansible Allnode -m shell -a 'curl -s https://zhangguanzhang.github.io/bash/pull.sh | bash -s -- quay.io/coreos/flannel:v0.11.0-amd64'`, flanneld错误的话请把debug的错误信息提交到issue里
 
+
+确保coredns的pod running了后，测试下
+```bash
+time    curl -I 10.96.0.10:9153/metrics
+```
+如果是`real 1m3`秒的话请查看文章 https://zhangguanzhang.github.io/2020/05/23/k8s-vxlan-63-timeout/ 或者使用v1.18.6, v1.16.13, v1.17.9的kube-proxy试下
+
 ## 勇者部署
 * 运行完01和02以及`03-get-binaries.sh`后执行`ansible-playbook deploy.yml`
 
