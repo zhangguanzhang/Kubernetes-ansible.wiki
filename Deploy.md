@@ -97,7 +97,7 @@ kubelet,执行完后看看`kubectl get node`有没有(notReady为正常)，没�
 ```bash
 time    curl -I 10.96.0.10:9153/metrics
 ```
-如果是`real 1m3`秒的话请查看文章 https://zhangguanzhang.github.io/2020/05/23/k8s-vxlan-63-timeout/ 或者使用v1.18.6, v1.16.13, v1.17.9的kube-proxy试下
+如果是`real 1m3`秒的话请查看文章 https://zhangguanzhang.github.io/2020/05/23/k8s-vxlan-63-timeout/ 或者使用`v1.18.6, v1.16.13, v1.17.9`以上的kube-proxy试下
 
 ## 勇者部署
 * 运行完01和02以及`03-get-binaries.sh`后执行`ansible-playbook deploy.yml`
