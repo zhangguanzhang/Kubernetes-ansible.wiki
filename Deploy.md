@@ -99,7 +99,7 @@ time    curl -I 10.96.0.10:9153/metrics
 ```
 如果是`real 1m3`秒的话请查看文章 https://zhangguanzhang.github.io/2020/05/23/k8s-vxlan-63-timeout/ 或者使用`v1.18.6, v1.16.13, v1.17.9`以上的kube-proxy试下
 
-## 勇者部署
+## 勇者部署(使用于不想用前面罗嗦的步骤的人)
 * 运行完01和02以及`03-get-binaries.sh`后执行`ansible-playbook deploy.yml`
 
 ## 给机器打role
@@ -131,9 +131,12 @@ k8s-n2   Ready    <none>   6s    v1.13.11   172.16.1.7    <none>        CentOS L
 ```
 
 ## 备份与恢复
+
 把etcdctl和证书复制了单独一台机器上就可以外部操作和备份集群了,etcd备份利用命令: `etcd_v3 snapshot save test.db`
 恢复备份执行`ansible-playbook restoreETCD.yml  -e 'db=/root/Kubernetes-ansible/test.db'`,db指定db文件在剧本机器的路径，`etcd_v3 --write-out=table endpoint status`查看状态
 ![k8s2](https://raw.githubusercontent.com/zhangguanzhang/Image-Hosting/master/k8s/kube-ansible2.png)
+- 如果单台机器恢复记得把文件`restoreETCD.yml`的`hosts`改成机器的ip
+- 如果maser是etcd，文件`roles/restoreETCD/tasks/main.yml`的`groups['etcd']`改成`groups['master']`
 
 ## 增加master(没事不要随便扩master)
 ca文件还在就能增加,增加的时候可能会有空窗期,理论上我写成滚动了,但是会丢一些apiserver的session,没事不要尝试扩master
