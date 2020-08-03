@@ -20,7 +20,7 @@
 ```
 yum install -y git && \
 git clone --recurse-submodules https://github.com/zhangguanzhang/Kubernetes-ansible.git \
-  -b v1.13
+  -b v1.16
 ```
 进入剧本目录
 ```
