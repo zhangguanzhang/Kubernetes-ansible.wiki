@@ -1,4 +1,5 @@
 ## 例如kubelet
+systemctl cat kubelet，然后把ExecStart的部分复制到终端
 ```
 $ systemctl cat kubelet
 # /usr/lib/systemd/system/kubelet.service
