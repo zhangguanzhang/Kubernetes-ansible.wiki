@@ -3,7 +3,7 @@
 
 `--node-monitor-period`为`kube-controller`多久查看一次node状态
 
-`--node-monitor-grace-period`为`kube-controller`认为node多久无响应后是`NotReady`
+`--node-monitor-grace-period`为`kube-controller`认为node多久无响应后是`NotReady`，一般是`--node-status-update-frequency`的N倍
 
 `--pod-eviction-timeout`为`kube-controller`认为node无响应后多久驱逐该node上的pod
 - Fast update and Fast Reaction
