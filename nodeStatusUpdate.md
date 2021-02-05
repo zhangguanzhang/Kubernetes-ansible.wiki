@@ -35,3 +35,5 @@
 | --node-monitor-period | 5s | 5s |
 | --node-monitor-grace-period | 5m | 40s |
 | --pod-eviction-timeout | 1m | 5m |
+
+参考 https://github.com/kubernetes-sigs/kubespray/blob/master/docs/kubernetes-reliability.md
