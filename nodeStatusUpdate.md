@@ -37,3 +37,7 @@
 | --pod-eviction-timeout | 1m | 5m |
 
 参考 https://github.com/kubernetes-sigs/kubespray/blob/master/docs/kubernetes-reliability.md
+
+
+
+pod 状态更新:  https://github.com/kubernetes/kubernetes/issues/55713#issuecomment-922168158
